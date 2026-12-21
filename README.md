@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem.
 
-Paper: [main.pdf](main.pdf) (source: [main.tex](main.tex))
+Paper: [main.pdf](main.pdf) (source: [main.tex](main.tex)). Zenodo: [10.5281/zenodo.25485627](https://doi.org/10.5281/zenodo.25485627)
 
 ## Abstract
 
