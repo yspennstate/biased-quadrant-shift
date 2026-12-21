@@ -1,0 +1,33 @@
+[PASS] Block recursion, adjoint polynomial & Loewner domination: 144 block cases, 144 exact Q-PSD checks
+[PASS] Exact centered Bernoulli polynomial & variance identities: 220 cases over Q
+[PASS] Proposition 3 separation example: disjoint k=1..50, |df|<=1 on 0..5000, s=2 at k=10 is 1.388e-17
+
+=== Normalized smallest singular values: rho^{-n} (n+1)^{q/2+1/4} sigma_min(P_{q,n}) ===
+
+-- beta=1 (radial): rho=2.0000, kappa=1.0000 --
+  q=0: n=1:0.84090  n=2:0.80593  n=4:0.78194  n=8:0.76756  n=16:0.75962  n=32:0.75545  n=64:0.75331
+  q=1: n=1:0.84090  n=2:0.80593  n=4:0.78194  n=8:0.76756  n=16:0.75962  n=32:0.75545  n=64:0.75331
+  q=2: n=1:0.91018  n=2:0.89441  n=4:0.88369  n=8:0.87670  n=16:0.87243  n=32:0.87000  n=64:0.86870
+
+-- beta=2: rho=1.5000, kappa=0.8889 --
+  q=0: n=1:0.88638  n=2:0.84003  n=4:0.80914  n=8:0.79218  n=16:0.78312  n=32:0.77841  n=64:0.77601
+  q=1: n=1:0.97098  n=2:0.91321  n=4:0.86689  n=8:0.84387  n=16:0.83233  n=32:0.82646  n=64:0.82349
+  q=2: n=1:1.16830  n=2:1.13086  n=4:1.06770  n=8:1.03606  n=16:1.02089  n=32:1.01305  n=64:1.00902
+
+-- beta=4: rho=1.2500, kappa=0.6400 --
+  q=0: n=1:0.98065  n=2:0.94318  n=4:0.89695  n=8:0.86720  n=16:0.85331  n=32:0.84654  n=64:0.84316
+  q=1: n=1:1.21276  n=2:1.24019  n=4:1.18282  n=8:1.10961  n=16:1.07715  n=32:1.06308  n=64:1.05633
+  q=2: n=1:1.60208  n=2:1.84514  n=4:1.87251  n=8:1.69757  n=16:1.59679  n=32:1.55498  n=64:1.53492
+
+=== Witness ratio vs sigma_min at n=64 ===
+  lam=1,mu=1,q=0: scaled_smin=0.75331 <= scaled_witness=0.75331
+  lam=1,mu=1,q=1: scaled_smin=0.75331 <= scaled_witness=0.75331
+  lam=1,mu=1,q=2: scaled_smin=0.86870 <= scaled_witness=1.05723
+  lam=2,mu=1,q=0: scaled_smin=0.77601 <= scaled_witness=0.77601
+  lam=2,mu=1,q=1: scaled_smin=0.82349 <= scaled_witness=0.82349
+  lam=2,mu=1,q=2: scaled_smin=1.00902 <= scaled_witness=1.22645
+  lam=4,mu=1,q=0: scaled_smin=0.84316 <= scaled_witness=0.84316
+  lam=4,mu=1,q=1: scaled_smin=1.05633 <= scaled_witness=1.05633
+  lam=4,mu=1,q=2: scaled_smin=1.53492 <= scaled_witness=1.85736
+
+ALL CHECKS PASSED.

@@ -1,0 +1,738 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+
+\definecolor{gdark}{rgb}{0.35,0.35,0.35}
+\definecolor{gmid}{rgb}{0.55,0.55,0.55}
+\definecolor{glight}{rgb}{0.82,0.82,0.82}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NN}{\mathbb{N}_0}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\smin}{\sigma_{\min}}
+
+\title{Hypercyclicity and Mixing of Exponentially Biased Backward Shifts on the Quadrant}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\lambda,\mu>0$ and let $(a_m)_{m\ge0}$ be a positive sequence with $\sup_{m\ge0} a_m/a_{m+1}<\infty$. On the
+weighted Hilbert space $X$ of complex arrays on the infinite quadrant $\NN^2$ with norm
+$\|x\|_X=\bigl(\sum_{i,j\ge0}(\lambda^i\mu^j a_{i+j}|x_{i,j}|)^2\bigr)^{1/2}$, consider the backward shift
+$(Bx)_{i,j}=x_{i+1,j}+x_{i,j+1}$. Setting $\rho=\lambda^{-1}+\mu^{-1}$, we prove that $B$ is hypercyclic if and only
+if $B$ is weakly mixing, and both hold if and only if $\liminf_{m\to\infty}(m+1)^s a_m/\rho^m=0$ for every real
+$s\ge0$; moreover, $B$ is topologically mixing if and only if $\lim_{m\to\infty}(m+1)^s a_m/\rho^m=0$ for every
+$s\ge0$. This gives an explicit non-radial scalar criterion answering a family of cases of the infinite-quadrant
+question of Baranov, Lishanskii and Papathanasiou and of Chen, Wang and Zhou, and complements the recent abstract
+matrix-norm characterization of Wang and Li by evaluating the exact smallest-singular-value asymptotics of the biased
+Pascal transfer matrices. In particular, the normalized smallest singular values satisfy a uniform Loewner domination
+by the balanced radial transfer. We also construct an explicit bounded Hilbert-space weight sequence in this family for
+which $B$ is weakly mixing yet not mixing.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:setup}%
+Let $\NN=\{0,1,2,\ldots\}$ denote the nonnegative integers, and let $\lambda,\mu>0$ be fixed positive real parameters.
+Let $(a_m)_{m\ge0}$ be a sequence of positive real numbers, and set
+\begin{equation}\label{eq:M}
+  M=\sup_{m\ge0}\frac{a_m}{a_{m+1}},\qquad
+  \rho=\frac{1}{\lambda}+\frac{1}{\mu},\qquad
+  \kappa=\frac{4\lambda\mu}{(\lambda+\mu)^2}\in(0,1].
+\end{equation}
+\leavevmode\phantomsection\label{def:space}%
+Let $X$ be the weighted Hilbert space of complex arrays $x=(x_{i,j})_{i,j\ge0}$ on the quadrant $\NN^2$ with finite norm
+\begin{equation}\label{eq:normX}
+  \|x\|_X=\left(\sum_{i,j\ge0}\bigl(\lambda^i\mu^j a_{i+j}|x_{i,j}|\bigr)^2\right)^{1/2},
+\end{equation}
+and consider the combinatorial backward shift $B$ on the directed quadrant lattice defined by
+\begin{equation}\label{eq:B}
+  (Bx)_{i,j}=x_{i+1,j}+x_{i,j+1}\qquad (i,j\in\NN).
+\end{equation}
+\leavevmode\phantomsection\label{def:dyn}%
+Recall that a bounded linear operator $B$ on a separable Hilbert space $X$ is \emph{hypercyclic} if there exists
+$x\in X$ whose orbit $\{B^n x:n\in\NN\}$ is dense in $X$; $B$ is \emph{weakly mixing} if the direct sum $B\oplus B$
+is topologically transitive on $X\oplus X$, meaning that for every four nonempty open sets
+$\mathcal{U}_1,\mathcal{U}_2,\mathcal{V}_1,\mathcal{V}_2\subset X$ there exists $n\in\NN$ with
+$B^n(\mathcal{U}_1)\cap\mathcal{V}_1\neq\emptyset$ and $B^n(\mathcal{U}_2)\cap\mathcal{V}_2\neq\emptyset$; and $B$ is
+\emph{topologically mixing} (or simply \emph{mixing}) if for every pair of nonempty open sets
+$\mathcal{U},\mathcal{V}\subset X$ there exists $n_0\in\NN$ such that $B^n(\mathcal{U})\cap\mathcal{V}\neq\emptyset$
+for all $n\ge n_0$ (see~\cite{BM,GEPM}).
+
+The study of hypercyclic weighted backward shifts began with Rolewicz's example of a scaled backward shift on
+$\ell^p$~\cite{Rol69} and reached exact weight characterizations on classical sequence spaces in the work of
+Salas~\cite{Sal95} for hypercyclicity, B\`es and Peris~\cite{BP99} for weak mixing and the Hypercyclicity Criterion,
+Grosse-Erdmann~\cite{GE00} for hypercyclic and chaotic shifts, and Costakis and Sambarino~\cite{CS04} for topological
+mixing. Weighted shifts were subsequently extended from single sequences to directed trees by Jab\l o\'nski, Jung and
+Stochel~\cite{JJS12}, with hypercyclicity and mixing criteria on tree spaces developed by
+Mart\'inez-Avenda\~no~\cite{MA17}, Grosse-Erdmann and Papathanasiou~\cite{GEP23}, and Menet and
+Papathanasiou~\cite{MP25}. Beyond trees, Baranov, Lishanskii and Papathanasiou~\cite{BLP} initiated the study of
+weighted backward shifts on lattice graphs and asked for necessary and sufficient conditions for hypercyclicity on the
+infinite quadrant lattice~\cite[before Theorem~2.3]{BLP}. For radial Hilbert-space weights $w_{i,j}=a_{i+j}$
+(corresponding to $\lambda=\mu=1$ and $\rho=2$ in~\eqref{eq:normX}), Chen, Wang and Zhou~\cite{CWZ} obtained a sharp
+scalar characterization of $\mathcal{F}$-transitivity, hypercyclicity and mixing via smallest singular values of
+balanced Pascal transfer matrices, and asked for explicit characterizations for non-radial
+weights~\cite[Section~5(2)]{CWZ}; finite-width directed lattices were also analyzed in~\cite{CDZ}. Very recently,
+Wang and Li~\cite{WL} established a general necessary and sufficient criterion for arbitrary admissible weights on
+weighted $\ell^p$ and $c_0$ spaces over the infinite quadrant in terms of the minimal dual norms (and, on $\ell^2$,
+the smallest singular values) of the finite-dimensional diagonal transfer matrices~\cite[Theorem~4.1 and
+Corollary~4.2]{WL}, and exhibited a weighted $c_0$ example separating weak mixing from mixing~\cite[Example~4.5]{WL}.
+Because those general criteria are expressed in terms of matrix norms whose asymptotic evaluation depends on the
+weight structure, explicit scalar weight conditions outside the radial setting remain open.
+
+We evaluate the exact singular-value asymptotics for the full two-parameter family of exponentially biased non-radial
+weights $w_{i,j}=\lambda^i\mu^j a_{i+j}$ on the quadrant and obtain a completely self-contained scalar characterization
+of boundedness, hypercyclicity, weak mixing and mixing.
+
+\begin{theorem}\label{thm:main}
+Let $\lambda,\mu>0$, let $(a_m)_{m\ge0}$ be a sequence of positive real numbers, and define $M$ and $\rho$ as
+in~\eqref{eq:M}.
+\begin{enumerate}
+\item[(i)] The backward shift $B$ defines a bounded linear operator on $X$ if and only if $M<\infty$.
+\item[(ii)] \leavevmode\phantomsection\label{def:s}%
+  Assuming $M<\infty$, the following assertions are equivalent:
+  \begin{enumerate}
+  \item[(a)] $B$ is hypercyclic;
+  \item[(b)] $B$ is weakly mixing;
+  \item[(c)] $\displaystyle\liminf_{m\to\infty}\frac{(m+1)^s a_m}{\rho^m}=0$ for every real $s\ge0$.
+  \end{enumerate}
+\item[(iii)] Assuming $M<\infty$, the operator $B$ is mixing if and only if
+  \begin{equation}\label{eq:mix}
+    \lim_{m\to\infty}\frac{(m+1)^s a_m}{\rho^m}=0\qquad\text{for every real }s\ge0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\leavevmode\phantomsection\label{def:beta}%
+The core of \cref{thm:main} is a sharp two-sided estimate for the smallest singular values of the biased Pascal
+transfer matrices $P_{q,n}$ defined in~\eqref{eq:Pqn} below. While the exponential rate $\rho=\lambda^{-1}+\mu^{-1}$
+depends on both $\lambda$ and $\mu$, the polynomial penalty exponent $s_q=q/2+1/4$ is independent of the bias ratio
+$\beta=\lambda/\mu$, and the normalized biased Gram matrix dominates the balanced radial Gram matrix uniformly in the
+Loewner order.
+
+\begin{theorem}\label{thm:sval}
+\leavevmode\phantomsection\label{def:sq}%
+For each $q\in\NN$, put $s_q=q/2+1/4$ and let $d_q\in H_q$ be the coefficient vector of $(z-1)^q$. Let $P_{q,n}$ be
+the biased Pascal transfer matrix in~\eqref{eq:Pqn}, and let $D_{q,n}$ be the balanced transfer corresponding to
+$\lambda=\mu=1$.
+\begin{enumerate}
+\item[(i)] For all $\lambda,\mu>0$ and all $q,n\in\NN$, the Gram matrices satisfy the Loewner inequality
+  \begin{equation}\label{eq:loewner}
+    \rho^{-2n}P_{q,n}P_{q,n}^*\succeq 4^{-n}D_{q,n}D_{q,n}^*.
+  \end{equation}
+\item[(ii)] \leavevmode\phantomsection\label{def:smin}%
+  For each $q\in\NN$ there is a universal constant $c_q>0$ (independent of $\lambda,\mu$ and $n$) and a
+  constant $C_q(\lambda,\mu)>0$ (independent of $n$) such that, for every $n\in\NN$ and every $f\in H_q$,
+  \begin{equation}\label{eq:sval}
+    \|P_{q,n}^* f\|_2\ge c_q\rho^n(n+1)^{-s_q}\|f\|_2,\qquad
+    \|P_{q,n}^* d_q\|_2\le C_q(\lambda,\mu)\rho^n(n+1)^{-s_q}.
+  \end{equation}
+  In particular, the smallest singular value $\smin(P_{q,n})$ satisfies
+  $c_q\rho^n(n+1)^{-s_q}\le\smin(P_{q,n})\le C_q(\lambda,\mu)\|d_q\|_2^{-1}\rho^n(n+1)^{-s_q}$.
+\end{enumerate}
+\end{theorem}
+
+Specializing \cref{thm:main} to $\lambda=\mu=1$ ($\rho=2$) recovers the radial Hilbert-space characterization of
+Chen, Wang and Zhou~\cite[Corollary~4.7]{CWZ}. The general bias also clarifies the critical boundary between
+hypercyclicity, weak mixing and mixing on $\ell^2(\NN^2)$:
+
+\begin{proposition}\label{prop:examples}
+\leavevmode\phantomsection\label{def:ex1}%
+Fix $\lambda,\mu>0$ and set $\rho=\lambda^{-1}+\mu^{-1}$.
+\begin{enumerate}
+\item[(i)] For any fixed real $\alpha\ge0$, the weight $a_m=\rho^m(m+1)^{-\alpha}$ defines a bounded shift $B$ on $X$
+  that is not hypercyclic, even though the root-diagonal test $(m+1)^{1/4}a_m/\rho^m$ tends to zero whenever
+  $\alpha>1/4$.
+\item[(ii)] For any constants $c>0$ and $\gamma\in(0,1]$, the weight $a_m=\rho^m\exp(-c\,m^\gamma)$ defines a bounded
+  shift $B$ on $X$ that is mixing.
+\item[(iii)] Let $m_k=4^{k+1}$ and $h_k=k^2$ for $k\ge1$, define $f(m)=\max(0,h_k-|m-m_k|)$ on the disjoint intervals
+  $[m_k-h_k,m_k+h_k]$ and $f(m)=0$ elsewhere, and set $a_m=\rho^m 2^{-f(m)}$. Then $B$ is bounded and weakly mixing
+  (hence hypercyclic) on the Hilbert space $X$, yet $B$ is not mixing.
+\end{enumerate}
+\end{proposition}
+
+\section{Diagonal decomposition and biased Pascal transfers}\label{sec:diag}
+
+\leavevmode\phantomsection\label{def:iso}%
+Write $H=\ell^2(\NN^2)$ for the unweighted Hilbert space of square-summable complex arrays on $\NN^2$ with Euclidean
+norm $\|\cdot\|_2$ and inner product $\langle\cdot,\cdot\rangle$, linear in the first argument.
+\leavevmode\phantomsection\label{def:UT}%
+Define the diagonal multiplication operator $U:X\to H$ by
+\[
+  (Ux)_{i,j}=\lambda^i\mu^j a_{i+j}x_{i,j}\qquad (i,j\in\NN).
+\]
+Because $\lambda^i\mu^j a_{i+j}>0$ for all $i,j\in\NN$, the map $U$ is a surjective linear isometry from $X$ onto $H$,
+whose inverse divides entry $(i,j)$ by $\lambda^i\mu^j a_{i+j}$. Conjugating $B$ by $U$ yields the operator
+$T=UBU^{-1}$ on $H$, given formally by
+\begin{equation}\label{eq:T}
+  (Ty)_{i,j}=\frac{a_{i+j}}{a_{i+j+1}}
+             \left(\frac{1}{\lambda}\,y_{i+1,j}+\frac{1}{\mu}\,y_{i,j+1}\right)
+             \qquad (i,j\in\NN).
+\end{equation}
+Since $U$ is an onto isometry, $B$ is bounded, hypercyclic, weakly mixing or mixing on $X$ if and only if $T$ has the
+corresponding property on $H$.
+
+\begin{proof}[Proof of \cref{thm:main}(i)]
+If $M<\infty$, then each coordinate shift $(y_{i,j})\mapsto(y_{i+1,j})$ and $(y_{i,j})\mapsto(y_{i,j+1})$ has norm $1$
+on $H$, and multiplication by $a_{i+j}/a_{i+j+1}$ has norm at most $M$. Hence~\eqref{eq:T} gives
+$\|T\|\le(\lambda^{-1}+\mu^{-1})M=\rho M<\infty$, so $B$ is bounded on $X$.
+\leavevmode\phantomsection\label{def:eij}%
+Conversely, let $e_{i,j}\in H$ be the standard basis vector supported at $(i,j)$. For every $m\in\NN$, the vector
+$e_{1,m}$ lies on diagonal $m+1$, and \eqref{eq:T} gives
+\[
+  T e_{1,m}=\frac{a_m}{a_{m+1}}\left(\frac{1}{\lambda}\,e_{0,m}+\frac{1}{\mu}\,e_{1,m-1}\right)\quad(m\ge1),
+  \qquad T e_{1,0}=\frac{a_0}{a_1\lambda}\,e_{0,0}.
+\]
+In particular, $\|T e_{1,m}\|_2\ge \lambda^{-1}a_m/a_{m+1}$ for all $m\ge0$, so boundedness of $T$ forces
+$M=\sup_{m\ge0}a_m/a_{m+1}\le\lambda\|T\|<\infty$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:Hq}%
+Assume $M<\infty$ from now on. For each $q\in\NN$, let $H_q\subset H$ be the $(q+1)$-dimensional subspace of arrays
+supported on the $q$-th antidiagonal $\{(i,j)\in\NN^2:i+j=q\}$, indexed by the horizontal coordinate $r=0,1,\ldots,q$
+(corresponding to site $(r,q-r)$), and let $\Pi_q:H\to H_q$ denote the orthogonal projection onto $H_q$. By~\eqref{eq:T},
+$T$ maps $H_{q+1}$ into $H_q$ and annihilates $H_0$. Iterating $n$ times, the radial multipliers telescope to
+$\prod_{t=0}^{n-1}(a_{q+t}/a_{q+t+1})=a_q/a_{q+n}$, and every backward lattice path of length $n$ starting at
+$(r,q-r)\in H_q$ with $k$ horizontal steps $(+1,0)$ and $n-k$ vertical steps $(0,+1)$ ends at $(r+k,q-r+n-k)\in H_{q+n}$
+while remaining inside $\NN^2$ (see \cref{fig:quadrant}). Counting the $\binom{n}{k}$ such paths gives
+\begin{equation}\label{eq:Pqn}
+  \Pi_q T^n = A_{q,n}\Pi_{q+n},\qquad
+  A_{q,n}=\frac{a_q}{a_{q+n}}P_{q,n},\qquad
+  (P_{q,n}v)_r=\sum_{k=0}^{n}\binom{n}{k}\lambda^{-k}\mu^{-(n-k)}v_{r+k}
+\end{equation}
+for $0\le r\le q$, where $P_{q,n}:H_{q+n}\to H_q$ is the biased Pascal transfer matrix (with $P_{q,0}=I_{H_q}$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82]
+  % Grid lines
+  \draw[glight, thin] (0,0) grid (5,5);
+  % Axes
+  \draw[->, thick, black] (0,0) -- (5.5,0) node[right] {$i$};
+  \draw[->, thick, black] (0,0) -- (0,5.5) node[above] {$j$};
+  % Highlight diagonal q = 1 and q + n = 4
+  \draw[thick, gdark, dashed] (0,1) -- (1,0);
+  \draw[thick, gdark, dashed] (0,4) -- (4,0);
+  \node[left, black] at (-0.15,1) {$H_q$};
+  \node[left, black] at (-0.15,4) {$H_{q+n}$};
+  % Sample backward paths from (1,0) on H_1 to H_4
+  \draw[very thick, black, ->] (4,0) -- (3,0);
+  \draw[very thick, black, ->] (3,0) -- (2,0);
+  \draw[very thick, black, ->] (2,0) -- (1,0);
+  \draw[very thick, gmid, ->] (2,2) -- (2,1);
+  \draw[very thick, gmid, ->] (2,1) -- (1,1);
+  \draw[very thick, gmid, ->] (1,1) -- (1,0);
+  % Step weights annotation
+  \node[below, font=\small] at (2.5,-0.08) {$\lambda^{-1}$ per horizontal step};
+  \node[right, font=\small] at (1.08,0.52) {$\mu^{-1}$};
+  % Vertices on H_q and H_{q+n}
+  \foreach \x/\y in {0/1, 1/0} {
+    \fill[black] (\x,\y) circle (2.8pt);
+  }
+  \foreach \x/\y in {0/4, 1/3, 2/2, 3/1, 4/0} {
+    \fill[white] (\x,\y) circle (2.8pt);
+    \draw[thick, black] (\x,\y) circle (2.8pt);
+  }
+  % Right-side schematic summary
+  \node[anchor=west, align=left, font=\small] at (6.2,3.6) {Diagonal block of $T^n$:};
+  \node[anchor=west, align=left, font=\small] at (6.2,2.85) {$H_{q+n}\xrightarrow{\;A_{q,n}=\frac{a_q}{a_{q+n}}P_{q,n}\;} H_q$};
+  \node[anchor=west, align=left, font=\small] at (6.2,1.95) {Path weight: $\binom{n}{k}\lambda^{-k}\mu^{-(n-k)}$};
+  \node[anchor=west, align=left, font=\small] at (6.2,1.15) {Adjoint symbol: $(\mu^{-1}+\lambda^{-1}z)^n$};
+\end{tikzpicture}
+\caption{Diagonal decomposition of the conjugated shift $T=UBU^{-1}$ on $\NN^2$ (shown for $q=1$, $n=3$). Each
+length-$n$ path from $H_{q+n}$ (open circles) to $H_q$ (filled circles) contributes $\lambda^{-1}$ per horizontal step
+and $\mu^{-1}$ per vertical step, while the radial ratios telescope to $a_q/a_{q+n}$.}\label{fig:quadrant}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:poly}%
+Identify each $H_q$ isometrically with the space of complex polynomials of degree at most $q$ via the coefficient
+correspondence $f=(f_0,\ldots,f_q)\leftrightarrow f(z)=\sum_{r=0}^q f_r z^r$, endowed with the normalized arc-length
+norm $\|f\|_2^2=\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(e^{\ii\theta})|^2\,d\theta$ on the unit circle, where $\ii$ denotes
+the imaginary unit. For $f\in H_q$ and $v\in H_{q+n}$,
+\begin{align*}
+  \langle P_{q,n}^* f,v\rangle=\langle f,P_{q,n}v\rangle
+  &=\sum_{r=0}^{q}f_r\sum_{k=0}^{n}\binom{n}{k}\lambda^{-k}\mu^{-(n-k)}\overline{v_{r+k}}\\
+  &=\sum_{m=0}^{q+n}\left(\sum_{\substack{0\le r\le q,\,0\le k\le n\\ r+k=m}}
+    f_r\binom{n}{k}\lambda^{-k}\mu^{-(n-k)}\right)\overline{v_m}.
+\end{align*}
+Thus the Hilbert adjoint $P_{q,n}^*:H_q\to H_{q+n}$ acts on polynomials as multiplication by
+$(\mu^{-1}+\lambda^{-1}z)^n$:
+\begin{equation}\label{eq:adj}
+  (P_{q,n}^* f)(z)=\bigl(\mu^{-1}+\lambda^{-1}z\bigr)^n f(z)\qquad (f\in H_q).
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:sval}]
+\leavevmode\phantomsection\label{def:h}%
+For $\theta\in[-\pi,\pi]$, define the normalized squared symbol
+\begin{equation}\label{eq:h}
+  h(\theta)=\rho^{-2}\bigl|\mu^{-1}+\lambda^{-1}e^{\ii\theta}\bigr|^2
+           =\frac{\mu^{-2}+\lambda^{-2}+2\lambda^{-1}\mu^{-1}\cos\theta}{(\mu^{-1}+\lambda^{-1})^2}
+           =1-\kappa\sin^2(\theta/2),
+\end{equation}
+where $\kappa=4\lambda\mu/(\lambda+\mu)^2\in(0,1]$ as in~\eqref{eq:M}. By Parseval's identity and~\eqref{eq:adj},
+\begin{equation}\label{eq:parseval}
+  \rho^{-2n}\|P_{q,n}^* f\|_2^2
+  =\frac{1}{2\pi}\int_{-\pi}^{\pi}h(\theta)^n\,|f(e^{\ii\theta})|^2\,d\theta\qquad (f\in H_q).
+\end{equation}
+\leavevmode\phantomsection\label{def:hbal}%
+For the balanced transfer $D_{q,n}$ ($\lambda=\mu=1$, $\rho=2$, $\kappa=1$), the corresponding normalized squared
+symbol is $h_{\mathrm{bal}}(\theta)=1-\sin^2(\theta/2)=\cos^2(\theta/2)\in[0,1]$. Because $\kappa\in(0,1]$,
+\[
+  h(\theta)=1-\kappa\sin^2(\theta/2)=(1-\kappa)+\kappa\cos^2(\theta/2)\ge\cos^2(\theta/2)=h_{\mathrm{bal}}(\theta)\ge0
+\]
+for every $\theta\in[-\pi,\pi]$. Raising both sides to the $n$-th power and integrating against $|f(e^{\ii\theta})|^2$
+in~\eqref{eq:parseval} gives
+\[
+  \rho^{-2n}\langle P_{q,n}P_{q,n}^* f,f\rangle=\rho^{-2n}\|P_{q,n}^* f\|_2^2
+  \ge 4^{-n}\|D_{q,n}^* f\|_2^2=4^{-n}\langle D_{q,n}D_{q,n}^* f,f\rangle
+\]
+for every $f\in H_q$, which is the Loewner inequality~\eqref{eq:loewner}.
+
+To prove the upper bound in~\eqref{eq:sval}, take $f=d_q$, so $d_q(e^{\ii\theta})=(e^{\ii\theta}-1)^q$. On
+$[-\pi,\pi]$ we have $\sin(|\theta|/2)\ge|\theta|/\pi$, $1-u\le e^{-u}$ for $u\ge0$, and
+$|e^{\ii\theta}-1|=2|\sin(\theta/2)|\le|\theta|$. Hence, for every $n\ge1$,
+\begin{align*}
+  \rho^{-2n}\|P_{q,n}^* d_q\|_2^2
+  &\le\frac{1}{2\pi}\int_{-\pi}^{\pi}e^{-\kappa n\theta^2/\pi^2}|\theta|^{2q}\,d\theta \\
+  &\le\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{-\kappa n\theta^2/\pi^2}|\theta|^{2q}\,d\theta
+  =\frac{\pi^{2q}\,\Gamma(q+1/2)}{2(\kappa n)^{q+1/2}},
+\end{align*}
+where the last step substitutes $u=\sqrt{\kappa n}\,\theta/\pi$. Since $n\ge(n+1)/2$ for all $n\ge1$, we obtain
+$\|P_{q,n}^* d_q\|_2\le C_q^{(1)}(\lambda,\mu)\rho^n(n+1)^{-s_q}$ with
+$C_q^{(1)}(\lambda,\mu)=\bigl(\pi^{2q}2^{q-1/2}\Gamma(q+1/2)/\kappa^{q+1/2}\bigr)^{1/2}$. At $n=0$, $P_{q,0}^*$ is
+the identity and $\|d_q\|_2=\binom{2q}{q}^{1/2}$, so setting
+$C_q(\lambda,\mu)=\max\bigl(C_q^{(1)}(\lambda,\mu),\binom{2q}{q}^{1/2}\bigr)$ proves the upper bound
+in~\eqref{eq:sval} for all $n\in\NN$.
+
+\leavevmode\phantomsection\label{def:vN}%
+For the lower bound in~\eqref{eq:sval}, by~\eqref{eq:loewner} it suffices to bound the balanced integral from below,
+which automatically yields a constant $c_q>0$ independent of $\lambda$ and $\mu$. Put $N=n+1\ge1$ and restrict the
+integral in~\eqref{eq:parseval} to $|\theta|\le N^{-1/2}\le 1<\pi$. On this interval,
+$\sin^2(\theta/2)\le\theta^2/4\le 1/(4N)$, so $h(\theta)\ge h_{\mathrm{bal}}(\theta)\ge 1-1/(4N)>0$, and Bernoulli's
+inequality yields
+\[
+  h(\theta)^n\ge\left(1-\frac{1}{4N}\right)^n\ge 1-\frac{n}{4N}>\frac{3}{4}.
+\]
+Expand $f(z)=\sum_{j=0}^{q}b_j(z-1)^j$ around $z=1$ and define $v_N(t)=\sqrt{N}(e^{\ii t/\sqrt{N}}-1)$ for
+$t\in[-1,1]$. Substituting $t=\sqrt{N}\,\theta$ gives
+\[
+  \rho^{-2n}\|P_{q,n}^* f\|_2^2
+  \ge\frac{3}{8\pi\sqrt{N}}\int_{-1}^{1}\left|\sum_{j=0}^{q}b_j N^{-j/2} v_N(t)^j\right|^2 dt.
+\]
+\leavevmode\phantomsection\label{def:gram}%
+Let $G_{q,N}$ be the $(q+1)\times(q+1)$ Gram matrix of the functions $1,v_N,\ldots,v_N^q$ in $L^2[-1,1]$, and let
+$G_{q,\infty}$ be the Gram matrix of $1,\ii t,\ldots,(\ii t)^q$ in $L^2[-1,1]$. Because $v_N(t)\to\ii t$ uniformly on
+$[-1,1]$ as $N\to\infty$, the matrices $G_{q,N}$ converge entrywise to $G_{q,\infty}$. Every finite $G_{q,N}$ and the
+limit $G_{q,\infty}$ are strictly positive definite: a nonzero polynomial of degree at most $q$ vanishes at finitely
+many points, whereas both $v_N([-1,1])$ and $\ii[-1,1]$ are infinite sets. Therefore
+$\gamma_q=\inf_{N\ge1}\lambda_{\min}(G_{q,N})>0$ depends only on $q$. For every $N\ge1$ we conclude that
+\[
+  \rho^{-2n}\|P_{q,n}^* f\|_2^2
+  \ge\frac{3\gamma_q}{8\pi\sqrt{N}}\sum_{j=0}^{q}|b_j|^2 N^{-j}
+  \ge\frac{3\gamma_q}{8\pi}N^{-q-1/2}\sum_{j=0}^{q}|b_j|^2.
+\]
+Because the change of basis from the monomial coefficients $(f_0,\ldots,f_q)$ to the Taylor coefficients
+$(b_0,\ldots,b_q)$ at $z=1$ is an invertible linear map on $\CC^{q+1}$, there is a constant $\eta_q>0$ depending only
+on $q$ such that $\sum_{j=0}^q|b_j|^2\ge\eta_q\|f\|_2^2$. Taking square roots yields the lower bound
+in~\eqref{eq:sval} with $c_q=(3\gamma_q\eta_q/(8\pi))^{1/2}$. Finally, since
+$\smin(P_{q,n})=\min_{\|f\|_2=1}\|P_{q,n}^* f\|_2$, the singular-value bounds follow immediately from~\eqref{eq:sval}.
+\end{proof}
+
+\begin{remark}[Independent discrete Bernoulli proof of the upper bound]\label{rem:bernoulli}
+\leavevmode\phantomsection\label{def:bern}%
+The upper bound in~\eqref{eq:sval} also admits a purely discrete probabilistic proof via centered Bernoulli products.
+Put $p=\mu/(\lambda+\mu)\in(0,1)$, so that $\rho^{-1}(\mu^{-1}+\lambda^{-1}z)=1-p+pz$ and
+$p(1-p)=\kappa/4$. Let $L=n+q$ and let $X_1,\ldots,X_L$ be independent $\mathrm{Bernoulli}(p)$ random variables with
+sum $S=\sum_{j=1}^L X_j$ and point masses $b_k=\PP(S=k)$. Define
+\[
+  F_q=\binom{L}{q}^{-1}\sum_{\substack{I\subseteq\{1,\ldots,L\}\\ |I|=q}}
+      \prod_{j\in I}\frac{X_j-p}{p(1-p)},
+\]
+which by symmetry is a function of $S$ (with $F_0\equiv 1$). Using $\EE[z^{X_j}]=1-p+pz$ and
+$\EE\bigl[\frac{X_j-p}{p(1-p)}z^{X_j}\bigr]=z-1$, independence yields the polynomial identity
+\[
+  \rho^{-n}(P_{q,n}^* d_q)(z)=(z-1)^q(1-p+pz)^n=\EE[F_q z^S]=\sum_{k=0}^{L}b_k F_q(k)z^k.
+\]
+Distinct size-$q$ subsets $I\neq I'$ are orthogonal in $L^2$ because any index in $I\triangle I'$ contributes a
+centered factor independent of the remaining variables, whence
+$\EE[F_q^2]=\binom{L}{q}^{-1}(p(1-p))^{-q}=\binom{n+q}{q}^{-1}(4/\kappa)^q$. Therefore
+\[
+  \rho^{-2n}\|P_{q,n}^* d_q\|_2^2=\sum_{k=0}^{L}b_k^2 F_q(k)^2
+  \le\bigl(\max_{0\le k\le L}b_k\bigr)\EE[F_q^2],
+\]
+and the standard binomial mode bound $\max_k b_k\le C(p)(L+1)^{-1/2}$ together with
+$\binom{n+q}{q}\ge(n+1)^q/q!$ again yields $\|P_{q,n}^* d_q\|_2\le C_q'(\lambda,\mu)\rho^n(n+1)^{-s_q}$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+We prove parts~(ii) and~(iii) of \cref{thm:main} directly on the unweighted space $H$ for the conjugate operator $T$,
+assuming $M<\infty$.
+
+\begin{proof}[Proof of \cref{thm:main}(ii) and~(iii)]
+We first establish necessity in both parts.
+
+\smallskip
+\noindent\emph{Necessity for hypercyclicity:} (ii)(a)$\implies$(ii)(c).
+Suppose $y\in H$ has a dense orbit under $T$. Fix $q\in\NN$. Since $d_q\in H_q$ is nonzero, the continuous linear
+functional $u\mapsto\langle\Pi_q u,d_q\rangle$ maps $H$ onto $\CC$, so the sequence
+$\bigl(|\langle\Pi_q T^n y,d_q\rangle|\bigr)_{n\ge0}$ is unbounded. By~\eqref{eq:Pqn}, Cauchy--Schwarz and the upper
+bound in \cref{thm:sval}(ii),
+\begin{equation}\label{eq:nec}
+  |\langle\Pi_q T^n y,d_q\rangle|
+  =\frac{a_q}{a_{q+n}}|\langle\Pi_{q+n}y,P_{q,n}^* d_q\rangle|
+  \le C_q(\lambda,\mu)\|y\|_2\,a_q\,\frac{\rho^n}{a_{q+n}(n+1)^{s_q}}.
+\end{equation}
+Because the left-hand side is unbounded in $n$ while every finite set of indices contributes finite values, we must
+have $\liminf_{n\to\infty}(n+1)^{s_q}a_{q+n}/\rho^n=0$. Setting $m=q+n$, the ratio
+\[
+  \frac{(m+1)^{s_q}a_m/\rho^m}{(n+1)^{s_q}a_{q+n}/\rho^n}
+  =\rho^{-q}\left(\frac{n+q+1}{n+1}\right)^{s_q}
+\]
+is bounded above and below by positive constants depending only on $q$ and $\rho$. Hence
+\[
+  \liminf_{m\to\infty}\frac{(m+1)^{s_q}a_m}{\rho^m}=0
+\]
+for every $q\in\NN$. Since $s_q=q/2+1/4\to\infty$ and $(m+1)^s\le(m+1)^{s_q}$ whenever $0\le s\le s_q$, part~(ii)(c)
+follows for all $s\ge0$.
+
+\smallskip
+\noindent\emph{Necessity for mixing:} (iii)$\implies$\eqref{eq:mix}.
+\leavevmode\phantomsection\label{def:openU}%
+Assume $T$ is mixing, and fix $q\in\NN$. Let $\mathcal{U}=\{u\in H:\|u\|_2<1\}$ be the open unit ball of $H$, and for
+any real $R>0$ define the open set $\mathcal{V}_R=\{v\in H:|\langle\Pi_q v,d_q\rangle|>R\}$, which is nonempty since
+$d_q\neq0$. Because $T$ is mixing, there exists $n_0(R)\in\NN$ such that for every integer $n\ge n_0(R)$ one can pick
+$x_n\in\mathcal{U}$ with $T^n x_n\in\mathcal{V}_R$. Applying~\eqref{eq:nec} with $y=x_n$ and $\|x_n\|_2<1$ yields
+\[
+  R<|\langle\Pi_q T^n x_n,d_q\rangle|
+   <C_q(\lambda,\mu)\,a_q\,\frac{\rho^n}{a_{q+n}(n+1)^{s_q}}
+   \qquad (n\ge n_0(R)),
+\]
+and rearranging gives $(n+1)^{s_q}a_{q+n}/\rho^n<C_q(\lambda,\mu)a_q/R$ for all $n\ge n_0(R)$. Since $R>0$ is
+arbitrary, $\lim_{n\to\infty}(n+1)^{s_q}a_{q+n}/\rho^n=0$. Reindexing $m=q+n$ and using $s_q\to\infty$ as above
+establishes~\eqref{eq:mix} for every real $s\ge0$.
+
+\smallskip
+\noindent\emph{Block right inverses.}
+\leavevmode\phantomsection\label{def:Rqn}%
+For every $q,n\in\NN$, the lower bound in \cref{thm:sval}(ii) shows that the operator $A_{q,n}A_{q,n}^*$ on $H_q$ is
+strictly positive definite, with smallest eigenvalue at least $(a_q/a_{q+n})^2 c_q^2\rho^{2n}(n+1)^{-2s_q}$. Hence
+\[
+  R_{q,n}=A_{q,n}^*(A_{q,n}A_{q,n}^*)^{-1}:H_q\longrightarrow H_{q+n}
+\]
+is a right inverse of $A_{q,n}$ ($A_{q,n}R_{q,n}=I_{H_q}$) satisfying $R_{q,n}^*R_{q,n}=(A_{q,n}A_{q,n}^*)^{-1}$ and
+\begin{equation}\label{eq:Rqn}
+  \|R_{q,n}\|\le c_q^{-1}\,\frac{a_{q+n}}{a_q}\,\rho^{-n}(n+1)^{s_q}.
+\end{equation}
+Now fix $Q\in\NN$ and consider any finitely supported vector $y\in\bigoplus_{q=0}^{Q}H_q$. For every $0\le q\le Q$ and
+$n\in\NN$, iterating $a_m/a_{m+1}\le M$ gives $a_{q+n}\le M^{Q-q}a_{Q+n}$, while $(n+1)^{s_q}\le(n+1)^{s_Q}$. Setting
+\begin{equation}\label{eq:wn}
+  w_n(y)=\sum_{q=0}^{Q}R_{q,n}\Pi_q y\in\bigoplus_{q=0}^{Q}H_{q+n},
+\end{equation}
+each summand maps under $T^n$ into its own target diagonal $H_q$: we have
+$\Pi_q T^n R_{q,n}\Pi_q y=A_{q,n}R_{q,n}\Pi_q y=\Pi_q y$, while $\Pi_{q'}T^n R_{q,n}\Pi_q y=0$ for every $q'\neq q$.
+\leavevmode\phantomsection\label{def:KQ}%
+Therefore $T^n w_n(y)=y$, and~\eqref{eq:Rqn} yields a constant $K_Q>0$ independent of $n$ and $y$ such that
+\begin{equation}\label{eq:wnbound}
+  \|w_n(y)\|_2\le K_Q\,\frac{(n+1)^{s_Q}a_{Q+n}}{\rho^n}\,\|y\|_2\qquad (n\in\NN).
+\end{equation}
+
+\smallskip
+\noindent\emph{Sufficiency for weak mixing and hypercyclicity:} (ii)(c)$\implies$(ii)(b)$\implies$(ii)(a).
+Assume~(ii)(c), and let $\mathcal{U}_1,\mathcal{U}_2,\mathcal{V}_1,\mathcal{V}_2$ be four nonempty open subsets of $H$.
+Since finitely supported arrays are dense in $H$, choose $u_1\in\mathcal{U}_1$, $u_2\in\mathcal{U}_2$,
+$y_1\in\mathcal{V}_1$ and $y_2\in\mathcal{V}_2$, all supported in $\bigoplus_{q=0}^{Q}H_q$ for a common integer
+$Q\in\NN$. By~(ii)(c) at $s=s_Q$ and the reindexing $m=Q+n$, there is an increasing sequence of integers
+$(n_k)_{k\ge1}$ along which $(n_k+1)^{s_Q}a_{Q+n_k}/\rho^{n_k}\to0$. By~\eqref{eq:wnbound}, both preimages
+$w_{n_k}(y_1)$ and $w_{n_k}(y_2)$ converge to $0$ as $k\to\infty$. Choose $k$ large enough that $n_k>Q$ and
+$u_j+w_{n_k}(y_j)\in\mathcal{U}_j$ for both $j=1,2$. Because $n_k>Q$ and $u_j$ is supported on diagonals at most $Q$,
+we have $T^{n_k}u_j=0$, whence
+\[
+  T^{n_k}\bigl(u_j+w_{n_k}(y_j)\bigr)=T^{n_k}w_{n_k}(y_j)=y_j\in\mathcal{V}_j\qquad (j=1,2).
+\]
+Thus $T\oplus T$ is topologically transitive on $H\oplus H$, proving~(ii)(b). Taking $\mathcal{U}_1=\mathcal{U}_2$ and
+$\mathcal{V}_1=\mathcal{V}_2$ shows that $T$ is topologically transitive on the separable Hilbert space $H$; by the
+Baire category theorem, $\bigcap_{\mathcal{V}}\bigcup_{n\ge0}(T^n)^{-1}(\mathcal{V})$ over a countable base of nonempty
+open sets $\mathcal{V}$ is dense in $H$, so $T$ is hypercyclic, giving~(ii)(b)$\implies$(ii)(a).
+
+\smallskip
+\noindent\emph{Sufficiency for mixing:} \eqref{eq:mix}$\implies$(iii).
+Assume~\eqref{eq:mix}, and let $\mathcal{U},\mathcal{V}\subset H$ be nonempty open sets. Pick finitely supported
+$u\in\mathcal{U}$ and $y\in\mathcal{V}$ supported in $\bigoplus_{q=0}^{Q}H_q$. By~\eqref{eq:mix} at $s=s_Q$ and
+reindexing $m=Q+n$, we have $(n+1)^{s_Q}a_{Q+n}/\rho^n\to0$ as $n\to\infty$ along the full sequence of integers.
+By~\eqref{eq:wnbound}, $w_n(y)\to0$ as $n\to\infty$, so there exists $n_0>Q$ such that $u+w_n(y)\in\mathcal{U}$ for
+every $n\ge n_0$. For all such $n$, $T^n(u+w_n(y))=T^n w_n(y)=y\in\mathcal{V}$, proving that $T$ is mixing.
+\end{proof}
+
+\section{Critical examples, Hilbert-space separation, and finite checks}\label{sec:examples}
+
+\begin{proof}[Proof of \cref{prop:examples}]
+For~(i), put $a_m=\rho^m(m+1)^{-\alpha}$. Then
+$a_m/a_{m+1}=\rho^{-1}((m+2)/(m+1))^\alpha\le 2^\alpha/\rho<\infty$, so $B$ is bounded by \cref{thm:main}(i).
+Choosing $s=\alpha+1$ gives $(m+1)^s a_m/\rho^m=m+1\to\infty$, so \cref{thm:main}(ii)(c) fails and $B$ is not
+hypercyclic. On the other hand, at $q=0$ we have $s_0=1/4$, so $(m+1)^{1/4}a_m/\rho^m=(m+1)^{1/4-\alpha}\to0$
+whenever $\alpha>1/4$.
+
+For~(ii), put $a_m=\rho^m\exp(-c\,m^\gamma)$ with $c>0$ and $\gamma\in(0,1]$. Because $t\mapsto t^\gamma$ is concave
+on $[0,\infty)$, $(m+1)^\gamma-m^\gamma\le 1$ for all $m\in\NN$, whence
+$a_m/a_{m+1}=\rho^{-1}\exp\bigl(c((m+1)^\gamma-m^\gamma)\bigr)\le e^c/\rho<\infty$. Moreover, for every real
+$s\ge0$, $(m+1)^s a_m/\rho^m=(m+1)^s\exp(-c\,m^\gamma)\to0$ as $m\to\infty$, so $B$ is mixing by
+\cref{thm:main}(iii).
+
+\leavevmode\phantomsection\label{def:sep}%
+For~(iii), let $m_k=4^{k+1}$ and $h_k=k^2$ for $k\ge1$. Notice that $m_1-h_1=15\ge1$, and for every $k\ge1$,
+\[
+  (m_{k+1}-h_{k+1})-(m_k+h_k)=3\cdot 4^{k+1}-(2k^2+2k+1)>0,
+\]
+since $3\cdot 4^2=48>5$ at $k=1$ and the left-hand term quadruples at each step while the quadratic grows by at most a
+factor of $3$. Thus the intervals $I_k=[m_k-h_k,m_k+h_k]$ are pairwise disjoint and separated by at least one integer:
+$m_k+h_k+1<m_{k+1}-h_{k+1}$. By construction, $f(m)$ vanishes at the endpoints $m_k\pm h_k$ and outside
+$\bigcup_{k\ge1}I_k$, and satisfies $|f(m+1)-f(m)|\le1$ for all $m\in\NN$. Consequently, for $a_m=\rho^m 2^{-f(m)}$,
+\[
+  \frac{a_m}{a_{m+1}}=\frac{1}{\rho}\,2^{f(m+1)-f(m)}\le\frac{2}{\rho}<\infty\qquad (m\in\NN),
+\]
+so $B$ is bounded on $X$. Along the centers $m_k=4^{k+1}$, we have $f(m_k)=k^2$ and $m_k+1\le 2^{2k+3}$, so for every
+real $s\ge0$,
+\[
+  \frac{(m_k+1)^s a_{m_k}}{\rho^{m_k}}=(4^{k+1}+1)^s 2^{-k^2}\le 2^{(2k+3)s-k^2}\longrightarrow 0
+  \qquad (k\to\infty).
+\]
+Hence \cref{thm:main}(ii) shows that $B$ is weakly mixing and hypercyclic. Along the separated indices
+$m_k'=m_k+h_k+1$, however, we have $f(m_k')=0$, so $a_{m_k'}/\rho^{m_k'}=1\not\to0$. Thus~\eqref{eq:mix} fails at
+$s=0$, and \cref{thm:main}(iii) shows that $B$ is not mixing.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.55cm, y=3.6cm]
+  % Axes: x = log2(n) from 0 (n=1) to 6 (n=64); y from 0.7 to 2.0 -> shifted by -0.7
+  \draw[->, thick, black] (0,0) -- (6.45,0) node[right] {$\log_2 n$};
+  \draw[->, thick, black] (0,0) -- (0,1.35) node[above] {$\rho^{-n}(n+1)^{5/4}\smin(P_{2,n})$};
+  % Horizontal grid and y-ticks (values 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0)
+  \foreach \yv/\yl in {0.1/0.8, 0.3/1.0, 0.5/1.2, 0.7/1.4, 0.9/1.6, 1.1/1.8, 1.3/2.0} {
+    \draw[glight, thin] (0,\yv) -- (6.2,\yv);
+    \draw[black] (-0.07,\yv) -- (0,\yv) node[left, font=\small] {$\yl$};
+  }
+  % x-ticks (n = 1, 2, 4, 8, 16, 32, 64)
+  \foreach \xv/\nl in {0/0, 1/1, 2/2, 3/3, 4/4, 5/5, 6/6} {
+    \draw[black] (\xv,-0.025) -- (\xv,0) node[below, font=\small] {$\nl$};
+  }
+  % Data from code/verify_shift.py for q = 2 (y_plot = val - 0.7):
+  % beta=1 (radial, kappa=1): 0.91018, 0.89441, 0.88369, 0.87670, 0.87243, 0.87000, 0.86870
+  \draw[thick, black, solid]
+    (0,0.2102) -- (1,0.1944) -- (2,0.1837) -- (3,0.1767) -- (4,0.1724) -- (5,0.1700) -- (6,0.1687);
+  \foreach \x/\y in {0/0.2102, 1/0.1944, 2/0.1837, 3/0.1767, 4/0.1724, 5/0.1700, 6/0.1687} {
+    \fill[black] (\x,\y) circle (2.2pt);
+  }
+  % beta=2 (kappa=8/9): 1.16830, 1.13086, 1.06770, 1.03606, 1.02089, 1.01305, 1.00902
+  \draw[thick, gdark, dashed]
+    (0,0.4683) -- (1,0.4309) -- (2,0.3677) -- (3,0.3361) -- (4,0.3209) -- (5,0.3131) -- (6,0.3090);
+  \foreach \x/\y in {0/0.4683, 1/0.4309, 2/0.3677, 3/0.3361, 4/0.3209, 5/0.3131, 6/0.3090} {
+    \fill[white] (\x,\y) circle (2.4pt);
+    \draw[thick, gdark] (\x,\y) circle (2.4pt);
+  }
+  % beta=4 (kappa=16/25): 1.60208, 1.84514, 1.87251, 1.69757, 1.59679, 1.55498, 1.53492
+  \draw[thick, gmid, densely dotted]
+    (0,0.9021) -- (1,1.1451) -- (2,1.1725) -- (3,0.9976) -- (4,0.8968) -- (5,0.8550) -- (6,0.8349);
+  \foreach \x/\y in {0/0.9021, 1/1.1451, 2/1.1725, 3/0.9976, 4/0.8968, 5/0.8550, 6/0.8349} {
+    \draw[thick, gmid] (\x,\y) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+  }
+  % Legend box in top-right (clear of all curves)
+  \draw[gdark, fill=white] (3.35,0.96) rectangle (6.15,1.29);
+  \draw[thick, gmid, densely dotted] (3.48,1.22) -- (3.92,1.22);
+  \node[right, font=\footnotesize] at (3.96,1.22) {$\beta=4\ (\kappa=16/25)$};
+  \draw[thick, gdark, dashed] (3.48,1.125) -- (3.92,1.125);
+  \node[right, font=\footnotesize] at (3.96,1.125) {$\beta=2\ (\kappa=8/9)$};
+  \draw[thick, black, solid] (3.48,1.03) -- (3.92,1.03);
+  \node[right, font=\footnotesize] at (3.96,1.03) {$\beta=1\ (\kappa=1,\text{ radial})$};
+\end{tikzpicture}
+\caption{Normalized smallest singular values $\rho^{-n}(n+1)^{5/4}\smin(P_{2,n})$ at diagonal level $q=2$ for
+$n\in\{1,2,4,8,16,32,64\}$ and bias ratios $\beta=\lambda/\mu\in\{1,2,4\}$, computed by \texttt{code/verify\_shift.py}.
+Consistent with the Loewner domination~\eqref{eq:loewner}, the radial case $\beta=1$ lies strictly below every biased
+curve while each curve stabilizes to a positive constant scaling like $\kappa^{-5/4}$.}\label{fig:sval}
+\end{figure}
+
+\begin{remark}[Finite exact checks]\label{rem:checks}
+{\sloppy The companion script \texttt{code/verify\_shift.py} performs independent exact rational checks over $\mathbb{Q}$ of the
+block recursion $P_{q,n}=P_{q,1}P_{q+1,n-1}$, the adjoint polynomial formula~\eqref{eq:adj}, and the Loewner
+domination~\eqref{eq:loewner} (via exact rational $LDL^\top$ factorization) across $144$ parameter tuples
+$(\lambda,\mu,q,n)$ with $(\lambda,\mu)\in\{(1,1),(2,1),(3,2),(4,1)\}$, $0\le q\le 5$, $1\le n\le 6$. It also checks
+the centered Bernoulli polynomial and variance identities of \cref{rem:bernoulli} over $\mathbb{Q}$ across $220$ cases
+($p\in\{1/2,1/3,2/5,1/5\}$, $0\le q\le n+q\le 9$), verifies the interval disjointness and consecutive-ratio bound of
+\cref{prop:examples}(iii), and computes the singular values plotted in \cref{fig:sval}. None of the proofs relies on
+these calculations.\par}
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item For the exponentially biased weights $w_{i,j}=\lambda^i\mu^j a_{i+j}$ on weighted $\ell^p(\NN^2)$ ($p\neq2$) or
+  $c_0(\NN^2)$, what is the sharp exponent $s_q(p)$ governing the minimal dual norms $\gamma_q(n)$ in the general
+  criterion of Wang and Li~\cite[Theorem~4.1]{WL}? The Hilbert-space Parseval identity in~\eqref{eq:parseval} is
+  specific to $p=2$.
+\item Does an explicit scalar characterization extend to separable non-radial weights $w_{i,j}=u_i v_j a_{i+j}$ with
+  non-exponential factors $(u_i)$ and $(v_j)$? Without exponential bias the transfer matrices $P_{q,n}$ cease to be
+  Toeplitz along diagonals, so the adjoint no longer acts by polynomial multiplication.
+\item Within the exponentially biased Hilbert-space family of \cref{thm:main}, what is the exact scalar condition for
+  frequent hypercyclicity, upper frequent hypercyclicity or chaos on the infinite quadrant, extending the finite-width
+  results of Chen, Dong and Zhou~\cite{CDZ}?
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The verification script \texttt{code/verify\_shift.py} and its output are available with the source files and
+the compiled paper at \url{https://github.com/yspennstate/biased-quadrant-shift}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex, Claude (Anthropic) and Gemini (Google), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, set the goals and directed the agents. The sequence-space shift characterizations are due to
+Rolewicz~\cite{Rol69}, Salas~\cite{Sal95}, B\`es and Peris~\cite{BP99}, Grosse-Erdmann~\cite{GE00} and Costakis and
+Sambarino~\cite{CS04}, while the directed-tree shift theory is due to Jab\l o\'nski, Jung and Stochel~\cite{JJS12},
+Mart\'inez-Avenda\~no~\cite{MA17}, Grosse-Erdmann and Papathanasiou~\cite{GEP23} and Menet and
+Papathanasiou~\cite{MP25} (see also the monographs~\cite{BM,GEPM}); the quadrant backward shift problem is due to
+Baranov, Lishanskii and Papathanasiou~\cite{BLP}; the radial Hilbert-space characterization and non-radial question are
+due to Chen, Wang and Zhou~\cite{CWZ}; the general matrix-norm and smallest-singular-value criteria on infinite lattice
+graphs are due to Wang and Li~\cite{WL}. \Cref{thm:main},
+\cref{thm:sval}, \cref{rem:bernoulli} and \cref{prop:examples} for general exponentially biased weights
+$\lambda^i\mu^j a_{i+j}$ are new. An OpenAI Codex agent (GPT-6 family) proposed the fixed-bias $\lambda=2$, $\mu=1$
+hypercyclicity proof, the balanced comparison inequality and the centered Bernoulli upper bound. A Claude agent
+(Anthropic, model Claude Opus 5.5) refereed the fixed-bias proof, checked prior art and formulated the general
+$(\lambda,\mu)$ weak-mixing and mixing extension. Two Gemini agents (Google) verified live citations and novelty
+against~\cite{BLP,CWZ,CDZ,WL}, proved the full general-bias singular-value, weak-mixing, mixing and Hilbert-space
+separation results, wrote the rational verification script \texttt{code/verify\_shift.py} and drafted the manuscript.
+In total, four AI agents took part in December 2026. No proof assistant was used. The human author directed and authorized the release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\clearpage
+\begin{thebibliography}{MB2}
+\bibitem{BLP} A.~Baranov, A.~Lishanskii and D.~Papathanasiou, Hypercyclic shifts on lattice graphs, \emph{Rev. R.
+Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. RACSAM} \textbf{120} (2026), no.~3, Article~78.
+\url{https://doi.org/10.1007/s13398-026-01868-8}
+\bibitem{BM} F.~Bayart and \'E.~Matheron, \emph{Dynamics of Linear Operators}, Cambridge Tracts in Mathematics,
+vol.~179, Cambridge University Press, Cambridge, 2009. \url{https://doi.org/10.1017/CBO9780511581113}
+\bibitem{BP99} J.~B\`es and A.~Peris, Hereditarily hypercyclic operators, \emph{J. Funct. Anal.} \textbf{167} (1999),
+no.~1, 94--112. \url{https://doi.org/10.1006/jfan.1999.3437}
+\bibitem{CDZ} X.~Chen, J.-t.~Dong and Z.-h.~Zhou, \emph{Frequently hypercyclic backward shifts on lattice graphs},
+preprint, December 2026. \url{https://arxiv.org/abs/2612.03317}
+\bibitem{CWZ} X.~Chen, C.~Wang and Z.-h.~Zhou, \emph{$\mathcal{F}$-transitivity of backward shifts on lattice graphs},
+preprint, September 2026. \url{https://arxiv.org/abs/2609.34308}
+\bibitem{CS04} G.~Costakis and M.~Sambarino, Topologically mixing hypercyclic operators, \emph{Proc. Amer. Math. Soc.}
+\textbf{132} (2004), no.~2, 385--389. \url{https://doi.org/10.1090/S0002-9939-03-07016-3}
+\bibitem{GE00} K.-G.~Grosse-Erdmann, Hypercyclic and chaotic weighted shifts, \emph{Studia Math.} \textbf{139} (2000),
+no.~1, 47--68. \url{https://doi.org/10.4064/sm-139-1-47-68}
+\bibitem{GEP23} K.-G.~Grosse-Erdmann and D.~Papathanasiou, Dynamics of weighted shifts on directed trees, \emph{Indiana
+Univ. Math. J.} \textbf{72} (2023), no.~1, 263--299. \url{https://doi.org/10.1512/iumj.2023.72.9315}
+\bibitem{GEPM} K.-G.~Grosse-Erdmann and A.~Peris Manguillot, \emph{Linear Chaos}, Universitext, Springer, London, 2011.
+\url{https://doi.org/10.1007/978-1-4471-2170-1}
+\bibitem{JJS12} Z.~J.~Jab\l o\'nski, I.~B.~Jung and J.~Stochel, Weighted shifts on directed trees, \emph{Mem. Amer.
+Math. Soc.} \textbf{216} (2012), no.~1017, vii+107~pp. \url{https://doi.org/10.1090/S0065-9266-2011-00644-1}
+\bibitem{MA17} R.~A.~Mart\'inez-Avenda\~no, Hypercyclicity of shifts on weighted $L^p$ spaces of directed trees,
+\emph{J. Math. Anal. Appl.} \textbf{446} (2017), no.~1, 823--842. \url{https://doi.org/10.1016/j.jmaa.2016.08.066}
+\bibitem{MP25} Q.~Menet and D.~Papathanasiou, Dynamics of weighted shifts on $\ell^p$-sums and $c_0$-sums, \emph{Adv.
+Math.} \textbf{470} (2025), 110250. \url{https://doi.org/10.1016/j.aim.2025.110250}
+\bibitem{Rol69} S.~Rolewicz, On orbits of elements, \emph{Studia Math.} \textbf{32} (1969), no.~1, 17--22.
+\url{https://doi.org/10.4064/sm-32-1-17-22}
+\bibitem{Sal95} H.~N.~Salas, Hypercyclic weighted shifts, \emph{Trans. Amer. Math. Soc.} \textbf{347} (1995), no.~3,
+993--1004. \url{https://doi.org/10.1090/S0002-9947-1995-1249890-6}
+\bibitem{WL} C.~Wang and A.~Li, \emph{Hypercyclicity of backward shifts on infinite lattice graphs}, preprint, December
+2026. \url{https://arxiv.org/abs/2612.29937}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\small
+\setlength{\LTpre}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\NN$ & nonnegative integers $\{0,1,2,\ldots\}$ & \mbox{\cref{sec:intro}} & first line, \mbox{\hyperref[def:setup]{p.~\pageref*{def:setup}}}\\
+$\lambda$, $\mu$ & positive horizontal and vertical exponential bias parameters & \mbox{\cref{sec:intro}} & first line, \mbox{\hyperref[def:setup]{p.~\pageref*{def:setup}}}\\
+$(a_m)_{m\ge0}$, $M$ & positive radial weight sequence and supremum consecutive ratio $\sup_{m\ge0}a_m/a_{m+1}$ & \mbox{\cref{sec:intro}} & (\ref*{eq:M}), \mbox{\hyperref[eq:M]{p.~\pageref*{eq:M}}}\\
+$\rho$, $\kappa$ & inverse-bias sum $\lambda^{-1}+\mu^{-1}$ and balance parameter $4\lambda\mu/(\lambda+\mu)^2\in(0,1]$ & \mbox{\cref{sec:intro}} & (\ref*{eq:M}), \mbox{\hyperref[eq:M]{p.~\pageref*{eq:M}}}\\
+$X$, $\|\cdot\|_X$, $x_{i,j}$ & weighted Hilbert space on $\NN^2$, its norm and complex array coordinates & \mbox{\cref{sec:intro}} & (\ref*{eq:normX}), \mbox{\hyperref[eq:normX]{p.~\pageref*{eq:normX}}}\\
+$B$ & backward shift $(Bx)_{i,j}=x_{i+1,j}+x_{i,j+1}$ on $X$ & \mbox{\cref{sec:intro}} & (\ref*{eq:B}), \mbox{\hyperref[eq:B]{p.~\pageref*{eq:B}}}\\
+hypercyclic, weakly mixing, mixing & dense orbit, transitivity of $B\oplus B$, and eventual intersection of nonempty open sets & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:dyn]{p.~\pageref*{def:dyn}}}\\
+$\mathcal{U}_1,\mathcal{U}_2,\mathcal{V}_1,\mathcal{V}_2$, $\mathcal{U},\mathcal{V}$ & nonempty open sets used in the definitions of weak mixing and mixing & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:dyn]{p.~\pageref*{def:dyn}}}\\
+$s$ & arbitrary nonnegative polynomial-penalty exponent & \mbox{\cref{sec:intro}} & \nameCref{thm:main}~\ref*{thm:main}, \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\
+$\beta$ & exponential bias ratio $\lambda/\mu$ & \mbox{\cref{sec:intro}} & before \nameCref{thm:sval}~\ref*{thm:sval}, \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\
+$q$, $n$, $s_q$ & antidiagonal index, iterate order and diagonal exponent $q/2+1/4$ & \mbox{\cref{sec:intro}} & \nameCref{thm:sval}~\ref*{thm:sval}, \mbox{\hyperref[def:sq]{p.~\pageref*{def:sq}}}\\
+$d_q$ & coefficient vector in $H_q$ of the witness polynomial $(z-1)^q$ & \mbox{\cref{sec:intro}} & \nameCref{thm:sval}~\ref*{thm:sval}, \mbox{\hyperref[def:sq]{p.~\pageref*{def:sq}}}\\
+$P_{q,n}$, $D_{q,n}$ & biased Pascal transfer matrix and balanced radial transfer matrix ($\lambda=\mu=1$) & \mbox{\cref{sec:intro}} & \nameCref{thm:sval}~\ref*{thm:sval}, \mbox{\hyperref[def:sq]{p.~\pageref*{def:sq}}}\\
+$\succeq$ & Loewner positive-semidefinite order on Hermitian matrices & \mbox{\cref{sec:intro}} & (\ref*{eq:loewner}), \mbox{\hyperref[eq:loewner]{p.~\pageref*{eq:loewner}}}\\
+$\smin$, $c_q$, $C_q(\lambda,\mu)$ & smallest singular value, universal lower constant and bias-dependent upper constant & \mbox{\cref{sec:intro}} & (\ref*{eq:sval}), \mbox{\hyperref[def:smin]{p.~\pageref*{def:smin}}}\\
+$\alpha$, $c$, $\gamma$ & polynomial decay exponent and subexponential decay parameters in critical examples & \mbox{\cref{sec:intro}} & \nameCref{prop:examples}~\ref*{prop:examples}, \mbox{\hyperref[def:ex1]{p.~\pageref*{def:ex1}}}\\
+$H$, $\|\cdot\|_2$, $\langle\cdot,\cdot\rangle$ & unweighted space $\ell^2(\NN^2)$, Euclidean norm and inner product linear in first argument & \mbox{\cref{sec:diag}} & first line, \mbox{\hyperref[def:iso]{p.~\pageref*{def:iso}}}\\
+$U$, $T$ & diagonal isometry $U:X\to H$ and conjugate shift $T=UBU^{-1}$ on $H$ & \mbox{\cref{sec:diag}} & (\ref*{eq:T}), \mbox{\hyperref[def:UT]{p.~\pageref*{def:UT}}}\\
+$e_{i,j}$ & standard orthonormal basis vector of $H$ supported at $(i,j)$ & \mbox{\cref{sec:diag}} & proof, \mbox{\hyperref[def:eij]{p.~\pageref*{def:eij}}}\\
+$H_q$, $\Pi_q$ & subspace supported on antidiagonal $i+j=q$ and its orthogonal projection & \mbox{\cref{sec:diag}} & second para., \mbox{\hyperref[def:Hq]{p.~\pageref*{def:Hq}}}\\
+$A_{q,n}$ & diagonal block $(a_q/a_{q+n})P_{q,n}$ of $T^n$ mapping $H_{q+n}$ to $H_q$ & \mbox{\cref{sec:diag}} & (\ref*{eq:Pqn}), \mbox{\hyperref[eq:Pqn]{p.~\pageref*{eq:Pqn}}}\\
+$z$, $\theta$, $\ii$ & complex polynomial variable, unit-circle angle in $[-\pi,\pi]$ and imaginary unit & \mbox{\cref{sec:diag}} & before (\ref*{eq:adj}), \mbox{\hyperref[def:poly]{p.~\pageref*{def:poly}}}\\
+$h(\theta)$ & normalized squared symbol $1-\kappa\sin^2(\theta/2)$ & \mbox{\cref{sec:diag}} & (\ref*{eq:h}), \mbox{\hyperref[eq:h]{p.~\pageref*{eq:h}}}\\
+$h_{\mathrm{bal}}(\theta)$ & balanced normalized squared symbol $\cos^2(\theta/2)$ ($\lambda=\mu=1$) & \mbox{\cref{sec:diag}} & after (\ref*{eq:parseval}), \mbox{\hyperref[def:hbal]{p.~\pageref*{def:hbal}}}\\
+$N$, $b_j$, $v_N(t)$ & scale $n+1$, Taylor coefficients of $f$ at $z=1$ and rescaled variable $\sqrt{N}(e^{\ii t/\sqrt{N}}-1)$ & \mbox{\cref{sec:diag}} & proof, \mbox{\hyperref[def:vN]{p.~\pageref*{def:vN}}}\\
+$G_{q,N}$, $G_{q,\infty}$, $\gamma_q$, $\eta_q$ & finite and limiting Gram matrices on $L^2[-1,1]$, eigenvalue floor and basis-change constant & \mbox{\cref{sec:diag}} & proof, \mbox{\hyperref[def:gram]{p.~\pageref*{def:gram}}}\\
+$p$, $L$, $X_1,\ldots,X_L$, $S$, $b_k$, $F_q$ & Bernoulli parameter $\mu/(\lambda+\mu)$, count $n+q$, indicators, sum, point masses and centered average & \mbox{\cref{sec:diag}} & \nameCref{rem:bernoulli}~\ref*{rem:bernoulli}, \mbox{\hyperref[def:bern]{p.~\pageref*{def:bern}}}\\
+$\mathcal{V}_R$ & nonempty open half-space $\{v\in H:|\langle\Pi_q v,d_q\rangle|>R\}$ & \mbox{\cref{sec:proof}} & proof, \mbox{\hyperref[def:openU]{p.~\pageref*{def:openU}}}\\
+$R_{q,n}$ & minimal-norm right inverse $A_{q,n}^*(A_{q,n}A_{q,n}^*)^{-1}$ from $H_q$ to $H_{q+n}$ & \mbox{\cref{sec:proof}} & (\ref*{eq:Rqn}), \mbox{\hyperref[eq:Rqn]{p.~\pageref*{eq:Rqn}}}\\
+$Q$, $w_n(y)$ & top target diagonal and finite-support preimage of $y$ at time $n$ & \mbox{\cref{sec:proof}} & (\ref*{eq:wn}), \mbox{\hyperref[eq:wn]{p.~\pageref*{eq:wn}}}\\
+$K_Q$ & preimage norm constant depending only on $Q$, $M$ and $c_0,\ldots,c_Q$ & \mbox{\cref{sec:proof}} & (\ref*{eq:wnbound}), \mbox{\hyperref[def:KQ]{p.~\pageref*{def:KQ}}}\\
+$m_k$, $h_k$, $I_k$, $f(m)$ & peak centers $4^{k+1}$, heights $k^2$, disjoint ramp intervals and tent exponent & \mbox{\cref{sec:examples}} & proof, \mbox{\hyperref[def:sep]{p.~\pageref*{def:sep}}}\\
+\end{longtable}
+
+\end{document}
